@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>893</width>
-    <height>664</height>
+    <width>1390</width>
+    <height>673</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -35,37 +35,37 @@
     </item>
     <item>
      <property name="text">
-      <string>Celtique</string>
+      <string>CANADA</string>
      </property>
     </item>
     <item>
      <property name="text">
-      <string>CHAC</string>
+      <string>CUBA</string>
      </property>
     </item>
     <item>
      <property name="text">
-      <string>Laurier</string>
+      <string>GUADELOUPE</string>
      </property>
     </item>
     <item>
      <property name="text">
-      <string>Rosemont 1</string>
+      <string>GROENLAND</string>
      </property>
     </item>
     <item>
      <property name="text">
-      <string>Rosemont 2</string>
+      <string>MARTINIQUE</string>
      </property>
     </item>
     <item>
      <property name="text">
-      <string>Verdun 1</string>
+      <string>MEXIQUE</string>
      </property>
     </item>
     <item>
      <property name="text">
-      <string>Verdun 2</string>
+      <string>USA</string>
      </property>
     </item>
    </widget>
@@ -472,45 +472,45 @@
     </item>
     <item>
      <property name="text">
-      <string>Celtique</string>
+      <string>CANADA</string>
      </property>
     </item>
     <item>
      <property name="text">
-      <string>CHAC</string>
+      <string>CUBA</string>
      </property>
     </item>
     <item>
      <property name="text">
-      <string>Laurier</string>
+      <string>GUADELOUPE</string>
      </property>
     </item>
     <item>
      <property name="text">
-      <string>Rosemont 1</string>
+      <string>GROENLAND</string>
      </property>
     </item>
     <item>
      <property name="text">
-      <string>Rosemont 2</string>
+      <string>MARTINIQUE</string>
      </property>
     </item>
     <item>
      <property name="text">
-      <string>Verdun 1</string>
+      <string>MEXIQUE</string>
      </property>
     </item>
     <item>
      <property name="text">
-      <string>Verdun 2</string>
+      <string>USA</string>
      </property>
     </item>
    </widget>
    <widget class="QListWidget" name="Liste_Actions">
     <property name="geometry">
      <rect>
-      <x>480</x>
-      <y>20</y>
+      <x>760</x>
+      <y>10</y>
       <width>401</width>
       <height>591</height>
      </rect>
@@ -859,13 +859,85 @@
      <string>fin du match</string>
     </property>
    </widget>
+   <widget class="QLCDNumber" name="ButVisiteur_2">
+    <property name="enabled">
+     <bool>false</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>60</x>
+      <y>190</y>
+      <width>71</width>
+      <height>61</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>12</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="digitCount">
+     <number>2</number>
+    </property>
+    <property name="value" stdset="0">
+     <double>0.000000000000000</double>
+    </property>
+   </widget>
+   <widget class="QLCDNumber" name="ButReceveur_2">
+    <property name="enabled">
+     <bool>false</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>330</x>
+      <y>190</y>
+      <width>71</width>
+      <height>61</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>12</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="digitCount">
+     <number>2</number>
+    </property>
+    <property name="value" stdset="0">
+     <double>0.000000000000000</double>
+    </property>
+   </widget>
+   <widget class="QListWidget" name="Liste_Actions_2">
+    <property name="geometry">
+     <rect>
+      <x>560</x>
+      <y>10</y>
+      <width>181</width>
+      <height>591</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QListWidget" name="Liste_Actions_3">
+    <property name="geometry">
+     <rect>
+      <x>1190</x>
+      <y>10</y>
+      <width>181</width>
+      <height>591</height>
+     </rect>
+    </property>
+   </widget>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>893</width>
+     <width>1390</width>
      <height>21</height>
     </rect>
    </property>
