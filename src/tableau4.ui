@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1390</width>
+    <width>1292</width>
     <height>673</height>
    </rect>
   </property>
@@ -76,7 +76,7 @@
     <property name="geometry">
      <rect>
       <x>10</x>
-      <y>270</y>
+      <y>160</y>
       <width>171</width>
       <height>141</height>
      </rect>
@@ -95,7 +95,7 @@
     <property name="geometry">
      <rect>
       <x>310</x>
-      <y>270</y>
+      <y>160</y>
       <width>171</width>
       <height>141</height>
      </rect>
@@ -143,7 +143,7 @@
     <property name="geometry">
      <rect>
       <x>110</x>
-      <y>470</y>
+      <y>360</y>
       <width>75</width>
       <height>23</height>
      </rect>
@@ -159,7 +159,7 @@
     <property name="geometry">
      <rect>
       <x>210</x>
-      <y>470</y>
+      <y>360</y>
       <width>75</width>
       <height>23</height>
      </rect>
@@ -175,7 +175,7 @@
     <property name="geometry">
      <rect>
       <x>310</x>
-      <y>470</y>
+      <y>360</y>
       <width>75</width>
       <height>23</height>
      </rect>
@@ -190,33 +190,14 @@
     </property>
     <property name="geometry">
      <rect>
-      <x>110</x>
-      <y>510</y>
-      <width>75</width>
+      <x>160</x>
+      <y>480</y>
+      <width>181</width>
       <height>23</height>
      </rect>
     </property>
     <property name="text">
-     <string>ANNULER</string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="derniereAction">
-    <property name="enabled">
-     <bool>true</bool>
-    </property>
-    <property name="geometry">
-     <rect>
-      <x>210</x>
-      <y>510</y>
-      <width>181</width>
-      <height>20</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>dernière action</string>
-    </property>
-    <property name="alignment">
-     <set>Qt::AlignCenter</set>
+     <string>ANNULER DERNIÈRE ACTION</string>
     </property>
    </widget>
    <widget class="QLabel" name="Visiteur">
@@ -234,7 +215,7 @@
      </font>
     </property>
     <property name="text">
-     <string>VISITEUR</string>
+     <string>LOCAL</string>
     </property>
    </widget>
    <widget class="QLabel" name="Receveur">
@@ -252,7 +233,7 @@
      </font>
     </property>
     <property name="text">
-     <string>RECEVEUR</string>
+     <string>VISITEUR</string>
     </property>
    </widget>
    <widget class="QLabel" name="ballondebutMatch">
@@ -278,7 +259,7 @@
     <property name="geometry">
      <rect>
       <x>10</x>
-      <y>410</y>
+      <y>300</y>
       <width>41</width>
       <height>41</height>
      </rect>
@@ -304,7 +285,7 @@
     <property name="geometry">
      <rect>
       <x>70</x>
-      <y>410</y>
+      <y>300</y>
       <width>41</width>
       <height>41</height>
      </rect>
@@ -330,7 +311,7 @@
     <property name="geometry">
      <rect>
       <x>130</x>
-      <y>410</y>
+      <y>300</y>
       <width>41</width>
       <height>41</height>
      </rect>
@@ -356,7 +337,7 @@
     <property name="geometry">
      <rect>
       <x>290</x>
-      <y>410</y>
+      <y>300</y>
       <width>41</width>
       <height>41</height>
      </rect>
@@ -382,7 +363,7 @@
     <property name="geometry">
      <rect>
       <x>340</x>
-      <y>410</y>
+      <y>300</y>
       <width>41</width>
       <height>41</height>
      </rect>
@@ -411,7 +392,7 @@
     <property name="geometry">
      <rect>
       <x>400</x>
-      <y>410</y>
+      <y>300</y>
       <width>41</width>
       <height>41</height>
      </rect>
@@ -506,16 +487,6 @@
      </property>
     </item>
    </widget>
-   <widget class="QListWidget" name="Liste_Actions">
-    <property name="geometry">
-     <rect>
-      <x>760</x>
-      <y>10</y>
-      <width>401</width>
-      <height>591</height>
-     </rect>
-    </property>
-   </widget>
    <widget class="Line" name="line_2">
     <property name="geometry">
      <rect>
@@ -539,7 +510,7 @@
     <property name="geometry">
      <rect>
       <x>160</x>
-      <y>300</y>
+      <y>190</y>
       <width>31</width>
       <height>31</height>
      </rect>
@@ -562,7 +533,7 @@
     <property name="geometry">
      <rect>
       <x>200</x>
-      <y>300</y>
+      <y>190</y>
       <width>31</width>
       <height>31</height>
      </rect>
@@ -585,7 +556,7 @@
     <property name="geometry">
      <rect>
       <x>250</x>
-      <y>300</y>
+      <y>190</y>
       <width>31</width>
       <height>31</height>
      </rect>
@@ -605,7 +576,7 @@
     <property name="geometry">
      <rect>
       <x>280</x>
-      <y>300</y>
+      <y>190</y>
       <width>31</width>
       <height>31</height>
      </rect>
@@ -625,7 +596,7 @@
     <property name="geometry">
      <rect>
       <x>230</x>
-      <y>280</y>
+      <y>170</y>
       <width>21</width>
       <height>51</height>
      </rect>
@@ -665,7 +636,7 @@
      <number>30</number>
     </property>
     <property name="value">
-     <number>25</number>
+     <number>30</number>
     </property>
    </widget>
    <widget class="QPushButton" name="demarrer_minuterie">
@@ -675,7 +646,7 @@
     <property name="geometry">
      <rect>
       <x>200</x>
-      <y>340</y>
+      <y>230</y>
       <width>75</width>
       <height>23</height>
      </rect>
@@ -691,7 +662,7 @@
     <property name="geometry">
      <rect>
       <x>200</x>
-      <y>370</y>
+      <y>260</y>
       <width>75</width>
       <height>23</height>
      </rect>
@@ -859,76 +830,206 @@
      <string>fin du match</string>
     </property>
    </widget>
-   <widget class="QLCDNumber" name="ButVisiteur_2">
-    <property name="enabled">
-     <bool>false</bool>
-    </property>
+   <widget class="QListWidget" name="Liste_Actions_Visiteur">
     <property name="geometry">
      <rect>
-      <x>60</x>
-      <y>190</y>
-      <width>71</width>
-      <height>61</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>12</pointsize>
-      <weight>75</weight>
-      <bold>true</bold>
-     </font>
-    </property>
-    <property name="digitCount">
-     <number>2</number>
-    </property>
-    <property name="value" stdset="0">
-     <double>0.000000000000000</double>
-    </property>
-   </widget>
-   <widget class="QLCDNumber" name="ButReceveur_2">
-    <property name="enabled">
-     <bool>false</bool>
-    </property>
-    <property name="geometry">
-     <rect>
-      <x>330</x>
-      <y>190</y>
-      <width>71</width>
-      <height>61</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>12</pointsize>
-      <weight>75</weight>
-      <bold>true</bold>
-     </font>
-    </property>
-    <property name="digitCount">
-     <number>2</number>
-    </property>
-    <property name="value" stdset="0">
-     <double>0.000000000000000</double>
-    </property>
-   </widget>
-   <widget class="QListWidget" name="Liste_Actions_2">
-    <property name="geometry">
-     <rect>
-      <x>560</x>
+      <x>480</x>
       <y>10</y>
       <width>181</width>
       <height>591</height>
      </rect>
     </property>
    </widget>
-   <widget class="QListWidget" name="Liste_Actions_3">
+   <widget class="QListWidget" name="Liste_Actions_Receveur">
     <property name="geometry">
      <rect>
-      <x>1190</x>
+      <x>880</x>
       <y>10</y>
       <width>181</width>
       <height>591</height>
      </rect>
+    </property>
+   </widget>
+   <widget class="QGroupBox" name="tps_dernier_but_visiteur">
+    <property name="geometry">
+     <rect>
+      <x>670</x>
+      <y>10</y>
+      <width>181</width>
+      <height>80</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="title">
+     <string>TEMPS DEPUIS DERNIER BUT</string>
+    </property>
+    <widget class="QLabel" name="tpsecoule2butsVisiteur">
+     <property name="geometry">
+      <rect>
+       <x>60</x>
+       <y>30</y>
+       <width>61</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>--:--</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QPushButton" name="tir_7_m_en">
+    <property name="enabled">
+     <bool>false</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>110</x>
+      <y>410</y>
+      <width>75</width>
+      <height>23</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>7m réussi</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="tir_7_m_hors">
+    <property name="enabled">
+     <bool>false</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>210</x>
+      <y>410</y>
+      <width>75</width>
+      <height>23</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>7m arrêté</string>
+    </property>
+   </widget>
+   <widget class="QGroupBox" name="peno_visiteur">
+    <property name="geometry">
+     <rect>
+      <x>670</x>
+      <y>130</y>
+      <width>181</width>
+      <height>80</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="title">
+     <string>RÉUSSITE TIR DE PÉNALITÉ</string>
+    </property>
+    <widget class="QLabel" name="peno_visiteur_valeur">
+     <property name="geometry">
+      <rect>
+       <x>60</x>
+       <y>30</y>
+       <width>61</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>TextLabel</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QGroupBox" name="tps_dernier_but_receveur">
+    <property name="geometry">
+     <rect>
+      <x>1090</x>
+      <y>10</y>
+      <width>181</width>
+      <height>80</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="title">
+     <string>TEMPS DEPUIS DERNIER BUT</string>
+    </property>
+    <widget class="QLabel" name="tpsecoule2butsReceveur">
+     <property name="geometry">
+      <rect>
+       <x>60</x>
+       <y>30</y>
+       <width>61</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>--:--</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QGroupBox" name="peno_receveur">
+    <property name="geometry">
+     <rect>
+      <x>1090</x>
+      <y>120</y>
+      <width>181</width>
+      <height>80</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+     </font>
+    </property>
+    <property name="title">
+     <string>RÉUSSITE TIR DE PÉNALITÉ</string>
+    </property>
+    <widget class="QLabel" name="peno_receveur_valeur">
+     <property name="geometry">
+      <rect>
+       <x>60</x>
+       <y>30</y>
+       <width>61</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>TextLabel</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QLabel" name="Temps_Dernier_But_Visiteur">
+    <property name="geometry">
+     <rect>
+      <x>670</x>
+      <y>390</y>
+      <width>47</width>
+      <height>13</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>--:--</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="Temps_Dernier_But_Receveur">
+    <property name="geometry">
+     <rect>
+      <x>1080</x>
+      <y>390</y>
+      <width>47</width>
+      <height>13</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>--:--</string>
     </property>
    </widget>
   </widget>
@@ -937,7 +1038,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1390</width>
+     <width>1292</width>
      <height>21</height>
     </rect>
    </property>

@@ -18,6 +18,12 @@ class MainWindow(QtWidgets.QMainWindow, Ui_Tableau):
     def __init__(self):
         super().__init__()
         self.setupUi(self)
+        if not hasattr(self, "derniereAction") or self.derniereAction is None:
+            self.derniereAction = QtWidgets.QLabel(self)
+            self.derniereAction.hide()
+        if not hasattr(self, "Liste_Actions") or self.Liste_Actions is None:
+            self.Liste_Actions = QtWidgets.QListWidget(self)
+            self.Liste_Actions.hide()
 
         # Variables de la minuterie et d'état
         self.ballon = self.debut1demieReceveur.isChecked()
@@ -33,11 +39,20 @@ class MainWindow(QtWidgets.QMainWindow, Ui_Tableau):
         self.dizsec = 0
         self.unisec = 0
 
+        # Continuité du match et temps depuis le dernier but (en secondes)
+        self.temps_restant = 0
+        self.offset_periode_sec = 0
+        self.temps_cumule_match = 0
+        self.dernier_but_visiteur_sec = None
+        self.dernier_but_receveur_sec = None
+
+        # Pile d'annulation (undo) complète
+        self.historique_etats = []
+
         # Images initiales via resource_path()
         self.afficheballon()
-
-        self.temps_restant = 0
         self.maj_minuterie()
+        self._rafraichir_temps_depuis_but()
 
         # Aide et version
         self.actionfonctionnement.triggered.connect(self.clicfonctionnement)
@@ -69,7 +84,40 @@ class MainWindow(QtWidgets.QMainWindow, Ui_Tableau):
         self.gardien1Visiteur.clicked.connect(self.changegardien1V)
         self.gardien2Visiteur.clicked.connect(self.changegardien2V)
 
+    def _synchroniser_temps_cumule(self):
+        self.temps_cumule_match = max(0, int(self.offset_periode_sec)) + max(0, int(self.temps_restant))
+
+    @staticmethod
+    def _formater_mm_ss(secondes):
+        if secondes is None:
+            return "--:--"
+        sec_int = max(0, int(secondes))
+        mins, secs = divmod(sec_int, 60)
+        return f"{mins:02d}:{secs:02d}"
+
+    def _rafraichir_temps_depuis_but(self):
+        if self.dernier_but_visiteur_sec is None:
+            txt_vis = "--:--"
+        else:
+            txt_vis = self._formater_mm_ss(self.temps_cumule_match - self.dernier_but_visiteur_sec)
+
+        if self.dernier_but_receveur_sec is None:
+            txt_rec = "--:--"
+        else:
+            txt_rec = self._formater_mm_ss(self.temps_cumule_match - self.dernier_but_receveur_sec)
+
+        for nom_vis in ("tpsecoule2butsVisiteur", "Temps_Dernier_But_Visiteur"):
+            widget = getattr(self, nom_vis, None)
+            if widget is not None and hasattr(widget, "setText"):
+                widget.setText(txt_vis)
+
+        for nom_rec in ("tpsecoule2butsReceveur", "Temps_Dernier_But_Receveur"):
+            widget = getattr(self, nom_rec, None)
+            if widget is not None and hasattr(widget, "setText"):
+                widget.setText(txt_rec)
+
     def initialiser(self):
+        print("INIT 1", self.nomRec, self.nomVis, self.nodemie, flush=True)
         self.nomRec = self.nomReceveur.currentText()
         self.nomVis = self.nomVisiteur.currentText()
         self.nodemie = int(self.noDemie.value())
@@ -83,7 +131,9 @@ class MainWindow(QtWidgets.QMainWindow, Ui_Tableau):
 
         self.temps_restant = 0
         self.duree_demie_initial = 0
+        self._synchroniser_temps_cumule()
         self.maj_minuterie()
+       # self._rafraichir_temps_depuis_but()
 
         for widget in (
             self.But, self.Tir, self.Perte, self.Annuler, self.demarrer_minuterie,
@@ -100,14 +150,23 @@ class MainWindow(QtWidgets.QMainWindow, Ui_Tableau):
             self.message = []
             self.mesVisiteur = []
             self.mesReceveur = []
+            self.offset_periode_sec = 0
+            self.temps_cumule_match = 0
+            self.dernier_but_visiteur_sec = None
+            self.dernier_but_receveur_sec = None
+            self.historique_etats = []
+            self.derniereAction.setText("")
 
         equipe_debut = self.nomRec if self.ballon else self.nomVis
         self.message.append(f"{equipe_debut}\tdébute la demie no {self.nodemie} avec le ballon")
         self._rafraichir_listes_actions()
+        self._rafraichir_temps_depuis_but()
 
     def ajustetempsrestant(self):
         self.temps_restant = 0
+        self._synchroniser_temps_cumule()
         self.maj_minuterie()
+        self._rafraichir_temps_depuis_but()
 
     def maj_minuterie(self):
         self.dizmin = math.floor(self.temps_restant / (10 * 60))
@@ -131,9 +190,12 @@ class MainWindow(QtWidgets.QMainWindow, Ui_Tableau):
         self.arreter_minuterie.setEnabled(False)
 
     def update_timer(self):
-        if self.temps_restant < self.duree_demie.value() * 60:
+        duree_demie_sec = int(self.duree_demie.value()) * 60
+        if self.temps_restant < duree_demie_sec:
             self.temps_restant += 1
+            self._synchroniser_temps_cumule()
             self.maj_minuterie()
+            self._rafraichir_temps_depuis_but()
         else:
             self.timer.stop()
             self.demarrer_minuterie.setEnabled(True)
@@ -143,8 +205,15 @@ class MainWindow(QtWidgets.QMainWindow, Ui_Tableau):
     def findemie(self):
         self.mesVisiteur.append(str(self.nodemie))
         self.mesReceveur.append(str(self.nodemie))
+
+        # Conserver la continuité du temps cumulé sur le match complet
+        duree_ecoulee_demie = max(int(self.temps_restant), int(self.duree_demie.value()) * 60)
+        self.offset_periode_sec += duree_ecoulee_demie
         self.temps_restant = 0
+        self._synchroniser_temps_cumule()
+
         self.maj_minuterie()
+        self._rafraichir_temps_depuis_but()
         self.ChangerDemie()
         msg = QMessageBox(self)
         msg.setWindowTitle("")
@@ -158,8 +227,52 @@ class MainWindow(QtWidgets.QMainWindow, Ui_Tableau):
         else:
             self.ballonVisiteur.setPixmap(QtGui.QPixmap(resource_path("ballon_on.jpg")))
             self.ballonReceveur.setPixmap(QtGui.QPixmap(resource_path("ballon_off.jpg")))
+    def _capturer_etat(self):
+        return {
+            "message": list(self.message),
+            "mesVisiteur": list(self.mesVisiteur),
+            "mesReceveur": list(self.mesReceveur),
+            "ballon": self.ballon,
+            "derniere_action": self.derniereAction.text(),
+            "but_vis": self.ButVisiteur.value(),
+            "tir_vis": self.TirVisiteur.value(),
+            "perte_vis": self.PerteVisiteur.value(),
+            "but_rec": self.ButReceveur.value(),
+            "tir_rec": self.TirReceveur.value(),
+            "perte_rec": self.PerteReceveur.value(),
+            "dernier_but_vis": self.dernier_but_visiteur_sec,
+            "dernier_but_rec": self.dernier_but_receveur_sec,
+            "g1_rec": self.gardien1Receveur.isChecked(),
+            "g2_rec": self.gardien2Receveur.isChecked(),
+            "g1_vis": self.gardien1Visiteur.isChecked(),
+            "g2_vis": self.gardien2Visiteur.isChecked(),
+        }
 
-        # Suite de la classe MainWindow
+    def _restaurer_etat(self, etat):
+        self.message = list(etat["message"])
+        self.mesVisiteur = list(etat["mesVisiteur"])
+        self.mesReceveur = list(etat["mesReceveur"])
+        self.ballon = etat["ballon"]
+        self.derniereAction.setText(etat["derniere_action"])
+
+        self.ButVisiteur.display(etat["but_vis"])
+        self.TirVisiteur.display(etat["tir_vis"])
+        self.PerteVisiteur.display(etat["perte_vis"])
+        self.ButReceveur.display(etat["but_rec"])
+        self.TirReceveur.display(etat["tir_rec"])
+        self.PerteReceveur.display(etat["perte_rec"])
+
+        self.dernier_but_visiteur_sec = etat["dernier_but_vis"]
+        self.dernier_but_receveur_sec = etat["dernier_but_rec"]
+
+        self.gardien1Receveur.setChecked(etat["g1_rec"])
+        self.gardien2Receveur.setChecked(etat["g2_rec"])
+        self.gardien1Visiteur.setChecked(etat["g1_vis"])
+        self.gardien2Visiteur.setChecked(etat["g2_vis"])
+
+        self.afficheballon()
+        self._rafraichir_listes_actions()
+        self._rafraichir_temps_depuis_but()
 
     def AnnulerProd(self):
         self.compte("ANNULER")
@@ -175,63 +288,51 @@ class MainWindow(QtWidgets.QMainWindow, Ui_Tableau):
 
     def compte(self, bouton):
         if bouton == "ANNULER":
-            if not self.message:
+            if not self.historique_etats:
                 return
-            derniermessage = self.message.pop()
-            if self.message:
-                self.derniereAction.setText(self.message[-1])
-            self._rafraichir_listes_actions()
+            etat_precedent = self.historique_etats.pop()
+            self._restaurer_etat(etat_precedent)
+            return
 
-            derniermessages = derniermessage.split("\t")
-            dernierbouton = derniermessages[0]
-            nomequipe = derniermessages[2] if len(derniermessages) > 2 else ""
+        # Sauvegarder l'état complet avant d'appliquer l'action
+        self.historique_etats.append(self._capturer_etat())
 
-            if nomequipe == self.nomRec and self.mesReceveur:
-                self.mesReceveur.pop()
-            elif self.mesVisiteur:
-                self.mesVisiteur.pop()
+        self.nodemie = int(self.noDemie.value())
+        nomequipe = self.nomRec if self.ballon else self.nomVis
+        moment = f"\t({self.nodemie}  {self.dizmin}{self.unimin}:{self.dizsec}{self.unisec})"
+        texte_action = f"{bouton}\tpar\t{nomequipe}{moment}"
+        self.message.append(texte_action)
+        self.derniereAction.setText(texte_action)
+        self._rafraichir_listes_actions()
 
-            if dernierbouton.startswith("G"):
-                if dernierbouton.endswith("1") and nomequipe == self.nomRec:
-                    self.gardien2Receveur.setChecked(True)
-                elif dernierbouton.endswith("1") and nomequipe == self.nomVis:
-                    self.gardien2Visiteur.setChecked(True)
-                elif dernierbouton.endswith("2") and nomequipe == self.nomRec:
-                    self.gardien1Receveur.setChecked(True)
-                elif dernierbouton.endswith("2") and nomequipe == self.nomVis:
-                    self.gardien1Visiteur.setChecked(True)
-                return
-
-            self.ballon = not self.ballon
-            self.afficheballon()
-            facteur = -1
-        else:
-            self.nodemie = int(self.noDemie.value())
-            facteur = 1
-            dernierbouton = bouton
-            nomequipe = self.nomRec if self.ballon else self.nomVis
-            moment = f"\t({self.nodemie}  {self.dizmin}{self.unimin}:{self.dizsec}{self.unisec})"
-            self.message.append(f"{bouton}\tpar\t{nomequipe}{moment}")
-            self._rafraichir_listes_actions()
-
-            self.ballon = not self.ballon
-            self.afficheballon()
-
-        compteurs = {
-            "BUT": (self.ButReceveur, self.ButVisiteur, self.mesReceveur, self.mesVisiteur),
-            "TIR": (self.TirReceveur, self.TirVisiteur, self.mesReceveur, self.mesVisiteur),
-            "PERTE": (self.PerteReceveur, self.PerteVisiteur, self.mesReceveur, self.mesVisiteur),
-        }
-        if dernierbouton in compteurs:
-            lcd_rec, lcd_vis, liste_rec, liste_vis = compteurs[dernierbouton]
-            if nomequipe == self.nomRec:
-                lcd_rec.display(lcd_rec.value() + facteur)
-                if facteur == 1:
-                    liste_rec.append(dernierbouton)
+        self._synchroniser_temps_cumule()
+        if bouton == "BUT":
+            if nomequipe == self.nomVis:
+                self.dernier_but_visiteur_sec = self.temps_cumule_match
+                self.ButVisiteur.display(self.ButVisiteur.value() + 1)
+                self.mesVisiteur.append(bouton)
             else:
-                lcd_vis.display(lcd_vis.value() + facteur)
-                if facteur == 1:
-                    liste_vis.append(dernierbouton)
+                self.dernier_but_receveur_sec = self.temps_cumule_match
+                self.ButReceveur.display(self.ButReceveur.value() + 1)
+                self.mesReceveur.append(bouton)
+        elif bouton == "TIR":
+            if nomequipe == self.nomVis:
+                self.TirVisiteur.display(self.TirVisiteur.value() + 1)
+                self.mesVisiteur.append(bouton)
+            else:
+                self.TirReceveur.display(self.TirReceveur.value() + 1)
+                self.mesReceveur.append(bouton)
+        elif bouton == "PERTE":
+            if nomequipe == self.nomVis:
+                self.PerteVisiteur.display(self.PerteVisiteur.value() + 1)
+                self.mesVisiteur.append(bouton)
+            else:
+                self.PerteReceveur.display(self.PerteReceveur.value() + 1)
+                self.mesReceveur.append(bouton)
+
+        self.ballon = not self.ballon
+        self.afficheballon()
+        self._rafraichir_temps_depuis_but()
 
     def ChangerDemie(self):
         self.nodemie = int(self.noDemie.value()) + 1
@@ -300,6 +401,7 @@ class MainWindow(QtWidgets.QMainWindow, Ui_Tableau):
         msg.exec()
 
     def _enregistrer_gardien(self, texte_gardien: str, equipe: str, liste_equipe: list):
+        self.historique_etats.append(self._capturer_etat())
         moment = f"\t({self.nodemie}  {self.dizmin}{self.unimin}:{self.dizsec}{self.unisec})"
         self.message.append(f"{texte_gardien}\tpour\t{equipe}{moment}")
         self.derniereAction.setText(self.message[-1])
@@ -328,19 +430,13 @@ class MainWindow(QtWidgets.QMainWindow, Ui_Tableau):
         messages_receveur = []
 
         for msg in self.message:
-            # Messages d'actions / gardiens au format : "<ACTION>\tpar\t<EQUIPE>\t(...)"
-            # ou "<Gardien no X>\tpour\t<EQUIPE>\t(...)"
             parts = msg.split("\t")
-            #if "débute" in msg:
-            #    return
             if len(parts) >= 3 and parts[1] in ("par", "pour"):
                 equipe = parts[2].strip()
                 if self.nomVis and equipe == self.nomVis:
                     messages_visiteur.append(f"{parts[0]}\t{parts[-1]}")
                 elif self.nomRec and equipe == self.nomRec:
                     messages_receveur.append(f"{parts[0]}\t{parts[-1]}")
-
-            # Messages de statistiques de fin de demie au format : "<EQUIPE>\t0/0% ..."
             elif "\t" in msg:
                 equipe = msg.split("\t", 1)[0].strip()
                 if self.nomVis and equipe == self.nomVis:
@@ -353,6 +449,7 @@ class MainWindow(QtWidgets.QMainWindow, Ui_Tableau):
 
         self.Liste_Actions_Receveur.clear()
         self.Liste_Actions_Receveur.addItems(messages_receveur)
+
 
 def main():
     app = QtWidgets.QApplication(sys.argv)
